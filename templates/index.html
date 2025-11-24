@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Home - AI Call Analysis System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-10">
+        <div class="card text-center p-5">
+            <h1 class="display-4 mb-4">
+                <i class="fas fa-brain text-primary"></i> AI Call Analysis System
+            </h1>
+            <p class="lead mb-4">
+                Advanced AI-powered call center quality assurance system with comprehensive analysis
+            </p>
+            
+            <div class="row mt-4">
+                <div class="col-md-4 mb-3">
+                    <div class="card metric-card h-100">
+                        <i class="fas fa-microphone fa-3x text-primary mb-3"></i>
+                        <h5>Speech-to-Text</h5>
+                        <p class="text-muted">OpenAI Whisper AI transcription</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <div class="card metric-card h-100">
+                        <i class="fas fa-clipboard-check fa-3x text-success mb-3"></i>
+                        <h5>Script Adherence Analysis</h5>
+                        <p class="text-muted">Call script compliance with missing elements detection</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <div class="card metric-card h-100">
+                        <i class="fas fa-trophy fa-3x text-warning mb-3"></i>
+                        <h5>Weighted Scoring</h5>
+                        <p class="text-muted">Comprehensive performance scores with recommendations</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-6 mb-3">
+                    <div class="card metric-card h-100">
+                        <i class="fas fa-database fa-3x text-info mb-3"></i>
+                        <h5>Database Integration</h5>
+                        <p class="text-muted">PostgreSQL for scores, MongoDB for transcripts & reports</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <div class="card metric-card h-100">
+                        <i class="fas fa-chart-line fa-3x text-danger mb-3"></i>
+                        <h5>Analytics Dashboard</h5>
+                        <p class="text-muted">Team performance, agent ranking, trend analysis</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-5">
+                <a href="/upload" class="btn btn-primary btn-custom btn-lg me-3">
+                    <i class="fas fa-upload"></i> Upload Call Recording
+                </a>
+                <a href="/dashboard" class="btn btn-outline-primary btn-custom btn-lg">
+                    <i class="fas fa-chart-line"></i> View Dashboard
+                </a>
+            </div>
+        </div>
+        
+        <div class="card mt-4 p-4">
+            <h3 class="mb-3"><i class="fas fa-cogs"></i> System Features</h3>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="text-primary"><i class="fas fa-chart-bar"></i> Analysis Modules</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Script Adherence:</strong> Call script compliance, missing elements</li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-6">
+                    <h5 class="text-success"><i class="fas fa-bullseye"></i> Reporting Features</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Individual call detailed reports</li>
+                        <li class="list-group-item">Team performance summaries</li>
+                        <li class="list-group-item">Agent ranking and comparison</li>
+                        <li class="list-group-item">Issue identification and recommendations</li>
+                        <li class="list-group-item">Positive highlights extraction</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

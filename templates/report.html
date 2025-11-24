@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Call Report - {{report.call_id}}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2><i class="fas fa-file-alt"></i> Call Analysis Report</h2>
+                <button onclick="window.print()" class="btn btn-outline-primary btn-custom">
+                    <i class="fas fa-print"></i> Print Report
+                </button>
+            </div>
+            <hr>
+            
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <h5>Call Metadata</h5>
+                    <table class="table table-sm">
+                        <tr>
+                            <th width="30%">Call ID:</th>
+                            <td>{{report.call_id}}</td>
+                        </tr>
+                        <tr>
+                            <th>Agent:</th>
+                            <td>{{report.metadata.agent_name}} ({{report.metadata.agent_id}})</td>
+                        </tr>
+                        <tr>
+                            <th>Team:</th>
+                            <td>{{report.metadata.team}}</td>
+                        </tr>
+                        <tr>
+                            <th>Date & Time:</th>
+                            <td>{{report.metadata.date}} {{report.metadata.time}}</td>
+                        </tr>
+                        <tr>
+                            <th>Duration:</th>
+                            <td>{{report.metadata.duration}}</td>
+                        </tr>
+                        {% if report.audio_quality %}
+                        <tr>
+                            <th>Audio Quality:</th>
+                            <td>
+                                <span class="badge {% if report.audio_quality.quality_rating == 'Excellent' %}bg-success{% elif report.audio_quality.quality_rating == 'Good' %}bg-primary{% elif report.audio_quality.quality_rating == 'Fair' %}bg-warning{% else %}bg-danger{% endif %}">
+                                    {{report.audio_quality.quality_rating}}
+                                </span>
+                                (SNR: {{report.audio_quality.snr_db|round(2)}} dB)
+                            </td>
+                        </tr>
+                        {% endif %}
+                    </table>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5>Overall Performance</h5>
+                    <div class="score-badge {% if report.performance_scores.overall_performance_score >= 90 %}score-excellent{% elif report.performance_scores.overall_performance_score >= 75 %}score-good{% elif report.performance_scores.overall_performance_score >= 60 %}score-average{% else %}score-poor{% endif %} mx-auto">
+                        {{report.performance_scores.overall_performance_score}}/100
+                    </div>
+                    <p class="mt-3">
+                        <strong>{{report.performance_scores.overall_rating}}</strong><br>
+                        <small class="text-muted">Top {{report.performance_scores.percentile_rank}}%</small>
+                    </p>
+                </div>
+            </div>
+            
+            <h4 class="mt-4 mb-3"><i class="fas fa-clipboard-check"></i> Script Adherence Score</h4>
+            <div class="row">
+                <div class="col-md-12 mb-3">
+                    <div class="metric-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="mb-0">Script Adherence</h6>
+                            <span class="badge {% if report.performance_scores.script_adherence.score >= 90 %}bg-success{% elif report.performance_scores.script_adherence.score >= 75 %}bg-primary{% elif report.performance_scores.script_adherence.score >= 60 %}bg-warning{% else %}bg-danger{% endif %}">
+                                {{report.performance_scores.script_adherence.score}}/100
+                            </span>
+                        </div>
+                        <div class="progress progress-custom mb-2">
+                            <div class="progress-bar {% if report.performance_scores.script_adherence.score >= 90 %}bg-success{% elif report.performance_scores.script_adherence.score >= 75 %}bg-primary{% elif report.performance_scores.script_adherence.score >= 60 %}bg-warning{% else %}bg-danger{% endif %}" 
+                                 style="width: {{report.performance_scores.script_adherence.score}}%"></div>
+                        </div>
+                        <small class="text-muted">{{report.performance_scores.script_adherence.rating}}</small>
+                    </div>
+                </div>
+            </div>
+            
+            <h4 class="mt-4 mb-3"><i class="fas fa-star"></i> Positive Highlights</h4>
+            <div class="alert alert-success">
+                <ul class="mb-0">
+                    {% for highlight in report.positive_highlights %}
+                    <li>
+                        {% if highlight is mapping %}
+                            <strong>{{highlight.area}}:</strong> {{highlight.achievement}}
+                        {% else %}
+                            {{highlight}}
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            {% if report.key_issues_identified %}
+            <h4 class="mt-4 mb-3"><i class="fas fa-exclamation-triangle"></i> Issues Identified</h4>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Severity</th>
+                            <th>Issue Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for issue in report.key_issues_identified %}
+                        <tr>
+                            <td>
+                                <span class="badge {% if issue.severity == 'High' %}bg-danger{% elif issue.severity == 'Medium' %}bg-warning{% else %}bg-info{% endif %}">
+                                    {{issue.severity}}
+                                </span>
+                            </td>
+                            <td>{{issue.issue}}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+            
+            <!-- Call Transcript Section -->
+            <h4 class="mt-5 mb-3"><i class="fas fa-comments"></i> Call Transcript</h4>
+            
+            <div class="card">
+                <div class="card-body" style="max-height: 600px; overflow-y: auto; background-color: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    {% if report.transcript and report.transcript.full_text %}
+                        <pre style="white-space: pre-wrap; font-family: 'Segoe UI', sans-serif; line-height: 1.8; font-size: 14px;">{{ report.transcript.full_text }}</pre>
+                    {% else %}
+                        <p class="text-muted">No transcript available.</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="mt-4 text-center">
+                <a href="/dashboard" class="btn btn-primary btn-custom">
+                    <i class="fas fa-chart-line"></i> Go to Dashboard
+                </a>
+                <a href="/upload" class="btn btn-outline-primary btn-custom">
+                    <i class="fas fa-upload"></i> Analyze Another Call
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

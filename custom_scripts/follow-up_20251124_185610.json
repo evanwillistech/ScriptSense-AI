@@ -1,0 +1,162 @@
+{
+  "script_id": "follow-up_20251124_185610",
+  "script_name": "Appointment Follow-Up Script",
+  "script_type": "Follow-Up",
+  "created_at": "2025-11-24 18:56:10",
+  "original_script": "“Hello, good day. This is a call from City Health Clinic.”\n\n“I am calling regarding your recent appointment with us.”\n\n“We noticed that the appointment was not attended.”\n\n“I am calling to check in and offer help with scheduling a new time.”\n\n“If you would like, I can assist you with booking another appointment now.”\n\n“Please let me know if morning or evening works better for you.”\n\n“I will check the available time slots for you.”\n\n“Your new appointment is confirmed.”\n\n“You will receive a confirmation message shortly.”\n\n“Is there anything else you would like help with today?”\n\n“Thank you for your time.”\n\n“Have a great day.”",
+  "elements": {
+    "greeting_hello": {
+      "weight": 10,
+      "required": true,
+      "description": "Greets customer with a hello message",
+      "standard_script": "Hello, good day. This is a call from City Health Clinic.",
+      "must_include_any": [
+        "hello good day",
+        "good day",
+        "hello",
+        "this is a call from"
+      ]
+    },
+    "appointment_context": {
+      "weight": 10,
+      "required": true,
+      "description": "Provides context for the appointment follow-up",
+      "standard_script": "I am calling regarding your recent appointment with us.",
+      "must_include_any": [
+        "i am calling regarding",
+        "recent appointment",
+        "appointment with us",
+        "calling about your appointment"
+      ]
+    },
+    "no_show_notification": {
+      "weight": 8,
+      "required": true,
+      "description": "Notifies customer about missing the appointment",
+      "standard_script": "We noticed that the appointment was not attended.",
+      "must_include_any": [
+        "we noticed that",
+        "appointment was not attended",
+        "missed your appointment",
+        "did not attend"
+      ]
+    },
+    "offer_help": {
+      "weight": 10,
+      "required": true,
+      "description": "Offers help with scheduling a new appointment",
+      "standard_script": "I am calling to check in and offer help with scheduling a new time.",
+      "must_include_any": [
+        "check in and help",
+        "offer help with scheduling",
+        "help with a new time",
+        "schedule a new appointment",
+        "help you set up a new",
+        "help you book",
+        "help with booking",
+        "set up a new time",
+        "wanted to check in"
+      ]
+    },
+    "booking_assistance": {
+      "weight": 9,
+      "required": false,
+      "description": "Assists customer with booking another appointment",
+      "standard_script": "If you would like, I can assist you with booking another appointment now.",
+      "must_include_any": [
+        "if you would like",
+        "i can assist you",
+        "book another appointment",
+        "booking assistance"
+      ]
+    },
+    "schedule_preference": {
+      "weight": 7,
+      "required": false,
+      "description": "Asks for customer's schedule preference",
+      "standard_script": "Please let me know if morning or evening works better for you.",
+      "must_include_any": [
+        "please let me know",
+        "morning or evening",
+        "works better for you",
+        "schedule preference"
+      ]
+    },
+    "availability_check": {
+      "weight": 5,
+      "required": false,
+      "description": "Checks available time slots for the customer",
+      "standard_script": "I will check the available time slots for you.",
+      "must_include_any": [
+        "look at the available",
+        "available time slots",
+        "check availability",
+        "time slots",
+        "available slots",
+        "i will check",
+        "check the slots",
+        "see what slots"
+      ]
+    },
+    "appointment_confirmation": {
+      "weight": 10,
+      "required": true,
+      "description": "Confirms the new appointment",
+      "standard_script": "Your new appointment is confirmed.",
+      "must_include_any": [
+        "your new appointment",
+        "is confirmed",
+        "appointment confirmed",
+        "new appointment confirmed"
+      ]
+    },
+    "confirmation_message": {
+      "weight": 8,
+      "required": true,
+      "description": "Notifies customer about receiving a confirmation message",
+      "standard_script": "You will receive a confirmation message shortly.",
+      "must_include_any": [
+        "you will receive",
+        "confirmation message",
+        "receive a confirmation",
+        "confirmation message shortly"
+      ]
+    },
+    "additional_assistance": {
+      "weight": 7,
+      "required": false,
+      "description": "Asks if customer needs help with anything else",
+      "standard_script": "Is there anything else you would like help with today?",
+      "must_include_any": [
+        "is there anything else",
+        "you would like help",
+        "help with today",
+        "anything else"
+      ]
+    },
+    "closing_thank_you": {
+      "weight": 5,
+      "required": true,
+      "description": "Thanks the customer for their time",
+      "standard_script": "Thank you for your time.",
+      "must_include_any": [
+        "thank you for",
+        "your time",
+        "thanks for your time",
+        "appreciate your time"
+      ]
+    },
+    "closing_goodbye": {
+      "weight": 4,
+      "required": true,
+      "description": "Bids farewell to the customer",
+      "standard_script": "Have a great day.",
+      "must_include_any": [
+        "have a great day",
+        "great day",
+        "goodbye",
+        "bye for now"
+      ]
+    }
+  }
+}

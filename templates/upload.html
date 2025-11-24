@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Call - AI Call Analysis System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h2 class="mb-4"><i class="fas fa-upload"></i> Upload Call Recording</h2>
+            
+            <div id="uploadForm">
+                <div class="mb-3">
+                    <label for="agent_id" class="form-label">Agent ID *</label>
+                    <input type="text" class="form-control" id="agent_id" placeholder="e.g., AGT_001" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="agent_name" class="form-label">Agent Name *</label>
+                    <input type="text" class="form-control" id="agent_name" placeholder="e.g., John Doe" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="team" class="form-label">Call Type *</label>
+                    <select class="form-select" id="team">
+                        <option value="Appointment Booking">Appointment Booking (Built-in)</option>
+                        <option value="Complaint / Grievances">Complaint / Grievances (Built-in)</option>
+                        <optgroup label="Custom Scripts" id="customScriptsGroup">
+                            <!-- Loaded dynamically -->
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="audio_file" class="form-label">Call Recording *</label>
+                    <input type="file" class="form-control" id="audio_file" accept="audio/*" required>
+                    <div class="form-text">
+                        Supported formats: MP3, WAV, M4A, OGG, FLAC, MPEG (Max 50MB)
+                        <br>
+                        <a href="/static/sample_audio_appointment_booking.mp3" download class="text-primary">
+                            <i class="fas fa-download"></i> Download sample audio file for testing
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="enable_diarization" value="1">
+                        <label class="form-check-label" for="enable_diarization">
+                            <i class="fas fa-users"></i> Enable Speaker Diarization
+                            <span class="badge bg-info ms-2">Optional</span>
+                        </label>
+                        <div class="form-text">Identify and label different speakers in multi-speaker calls (Agent/Customer)</div>
+                    </div>
+                </div>
+                
+                <button onclick="uploadFile()" class="btn btn-primary btn-custom w-100">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload and Analyze
+                </button>
+            </div>
+            
+            <div id="progressSection" style="display: none;" class="mt-4">
+                <h5>Processing...</h5>
+                <div class="progress progress-custom mb-3">
+                    <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" 
+                         role="progressbar" style="width: 0%"></div>
+                </div>
+                <p id="statusText" class="text-center text-muted">Uploading file...</p>
+            </div>
+            
+            <div id="resultSection" style="display: none;" class="mt-4">
+                <div class="alert alert-success">
+                    <h5><i class="fas fa-check-circle"></i> Analysis Complete!</h5>
+                    <p>Call ID: <strong id="resultCallId"></strong></p>
+                    <p>Overall Score: <strong id="resultScore"></strong>/100 (<span id="resultRating"></span>)</p>
+                    <a id="viewReportBtn" href="#" class="btn btn-success btn-custom mt-2">
+                        <i class="fas fa-file-alt"></i> View Detailed Report
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+async function uploadFile() {
+    const agentId = document.getElementById('agent_id').value;
+    const agentName = document.getElementById('agent_name').value;
+    const team = document.getElementById('team').value;
+    const fileInput = document.getElementById('audio_file');
+    const file = fileInput.files[0];
+    const enableDiarization = document.getElementById('enable_diarization').checked;
+    
+    if (!agentId || !agentName || !file) {
+        alert('Please fill in all required fields');
+        return;
+    }
+    
+    document.getElementById('uploadForm').style.display = 'none';
+    document.getElementById('progressSection').style.display = 'block';
+    
+    const formData = new FormData();
+    formData.append('audio_file', file);
+    formData.append('agent_id', agentId);
+    formData.append('agent_name', agentName);
+    formData.append('team', team);
+    formData.append('enable_diarization', enableDiarization ? '1' : '0');
+    
+    updateProgress(20, enableDiarization ? 'Uploading file (Speaker diarization enabled)...' : 'Uploading file...');
+    
+    try {
+        const uploadResponse = await fetch('/upload', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const uploadData = await uploadResponse.json();
+        
+        if (!uploadData.success) {
+            throw new Error(uploadData.error || 'Upload failed');
+        }
+        
+        updateProgress(40, 'Transcribing audio...');
+        
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        updateProgress(60, 'Analyzing script adherence...');
+        
+        const analyzeResponse = await fetch('/analyze', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(uploadData)
+        });
+        
+        const analyzeData = await analyzeResponse.json();
+        
+        if (!analyzeData.success) {
+            throw new Error(analyzeData.error || 'Analysis failed');
+        }
+        
+        // Check if LLM was used and show notification
+        if (analyzeData.llm_used) {
+            const llmCalls = analyzeData.llm_calls_made || 0;
+            updateProgress(80, `⚙️ AI Verification Triggered (${llmCalls} LLM calls)`);
+            
+            // Show popup notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 20px 30px;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                z-index: 10000;
+                font-size: 14px;
+                max-width: 350px;
+                animation: slideIn 0.5s ease-out;
+            `;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div style="font-size: 30px;">🤖</div>
+                    <div>
+                        <strong style="font-size: 16px;">AI Verification Active</strong><br>
+                        <span style="opacity: 0.9;">Made ${llmCalls} LLM API call${llmCalls > 1 ? 's' : ''}</span><br>
+                        <span style="opacity: 0.8; font-size: 12px;">Score was below 80% - double-checking with AI</span>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            // Remove notification after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease-in';
+                setTimeout(() => notification.remove(), 500);
+            }, 5000);
+            
+            // Add animation styles if not already present
+            if (!document.getElementById('llmNotificationStyles')) {
+                const style = document.createElement('style');
+                style.id = 'llmNotificationStyles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(400px); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(400px); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            await new Promise(resolve => setTimeout(resolve, 2000));
+        }
+        
+        updateProgress(100, 'Complete!');
+        
+        setTimeout(() => {
+            document.getElementById('progressSection').style.display = 'none';
+            document.getElementById('resultSection').style.display = 'block';
+            document.getElementById('resultCallId').textContent = analyzeData.call_id;
+            document.getElementById('resultScore').textContent = analyzeData.overall_score;
+            document.getElementById('resultRating').textContent = analyzeData.overall_rating;
+            document.getElementById('viewReportBtn').href = '/report/' + analyzeData.call_id;
+        }, 1000);
+        
+    } catch (error) {
+        alert('Error: ' + error.message);
+        document.getElementById('uploadForm').style.display = 'block';
+        document.getElementById('progressSection').style.display = 'none';
+    }
+}
+
+function updateProgress(percent, status) {
+    document.getElementById('progressBar').style.width = percent + '%';
+    document.getElementById('statusText').textContent = status;
+}
+
+// Load custom scripts on page load
+async function loadCustomScripts() {
+    try {
+        const response = await fetch('/api/list_scripts');
+        const data = await response.json();
+        
+        const optgroup = document.getElementById('customScriptsGroup');
+        optgroup.innerHTML = '';
+        
+        if (data.scripts && data.scripts.length > 0) {
+            data.scripts.forEach(script => {
+                const option = document.createElement('option');
+                option.value = 'CUSTOM_' + script.script_id;
+                option.textContent = script.script_name + ' (Custom)';
+                optgroup.appendChild(option);
+            });
+        }
+    } catch (error) {
+        console.error('Failed to load custom scripts:', error);
+    }
+}
+
+// Load scripts when page loads
+window.addEventListener('DOMContentLoaded', loadCustomScripts);
+</script>
+{% endblock %}
