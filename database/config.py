@@ -8,7 +8,7 @@ class DatabaseConfig:
         'port': 5432,
         'database': 'call_analysis_db',
         'user': 'postgres',
-        'password': 'khan@240405'
+        'password': '##'
     }
     
     MONGODB_CONFIG = {
