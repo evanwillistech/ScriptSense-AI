@@ -3,6 +3,44 @@
 Enterprise-level call center quality analysis system using Whisper transcription and dual-database architecture (PostgreSQL + MongoDB) for comprehensive agent performance evaluation.
 
 ---
+## Screenshots 
+<img width="1883" height="1012" alt="image" src="https://github.com/user-attachments/assets/11b7f78a-7396-452e-9801-c4e024d2b8c5" />
+
+<img width="1910" height="998" alt="image" src="https://github.com/user-attachments/assets/889ae4f9-58b6-43e6-bd2f-abd4fd2265d1" />
+
+<img width="1851" height="1012" alt="image" src="https://github.com/user-attachments/assets/bbddc78b-e5ce-4a58-94c9-ea0efd30305d" />
+
+<img width="1861" height="1012" alt="image" src="https://github.com/user-attachments/assets/c58482a6-a3e8-4d40-b159-3b691cef4cb4" />
+
+<img width="1857" height="716" alt="image" src="https://github.com/user-attachments/assets/eb2bb76c-4cbc-4327-868e-3b1fb3c16e52" />
+
+<img width="1882" height="982" alt="image" src="https://github.com/user-attachments/assets/a89c0ea6-21fe-4847-a710-4b1d25cdb0ae" />
+
+<img width="1894" height="713" alt="image" src="https://github.com/user-attachments/assets/92c07bbe-e8ae-4746-a725-0690f723e54c" />
+
+<img width="1888" height="1016" alt="image" src="https://github.com/user-attachments/assets/993359ac-ff1c-4eda-9801-72fc39bafb44" />
+
+<img width="1892" height="713" alt="image" src="https://github.com/user-attachments/assets/7b3af64f-f533-44d9-993c-a89d0b283e83" />
+
+<img width="1877" height="1000" alt="image" src="https://github.com/user-attachments/assets/d70f4108-0407-4e98-bb26-823c2af3177b" />
+
+<img width="1899" height="943" alt="image" src="https://github.com/user-attachments/assets/7b96db0e-46da-46e4-9177-bff3e4fa1ba4" />
+
+<img width="1892" height="1024" alt="image" src="https://github.com/user-attachments/assets/356e435d-4119-4f28-9052-52280ee24a56" />
+
+<img width="1896" height="941" alt="image" src="https://github.com/user-attachments/assets/077936c7-2af0-4262-9882-1e5ceb34a3f3" />
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Features
 
@@ -364,5 +402,36 @@ CREATE INDEX idx_call_date ON calls(date);
 CREATE INDEX idx_agent_id ON calls(agent_id);
 ```
 
----
+## Future Scope
 
+1. Real-Time Call Analysis
+
+  - Live audio streaming integration for ongoing call monitoring
+  - Real-time script adherence tracking with instant agent feedback
+  - Dynamic alerts for deviations during active calls
+  - WebSocket-based live dashboard updates
+
+
+2. Cloud Deployment & Scalability
+
+  - AWS/Azure/GCP deployment with containerization (Docker/Kubernetes)
+  - Auto-scaling infrastructure for handling thousands of concurrent calls
+  - Cloud-based storage integration (S3, Azure Blob) for audio files
+  - Serverless architecture for cost-effective processing
+
+
+3. Multi-Language Support
+
+  - Whisper-based transcription for 50+ languages
+  - Multilingual LLM verification with language-specific script templates
+  - Automatic language detection and routing
+  - Regional dialect and accent handling
+
+
+4. Advanced Analytics & AI Features
+
+  - Predictive analytics for agent performance forecasting
+  - Emotion detection and stress level analysis during calls
+  - Automated coaching recommendations using GPT-4
+  - Voice biometrics for caller authentication and fraud detection
+  
