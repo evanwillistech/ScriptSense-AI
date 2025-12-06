@@ -1,4 +1,4 @@
-# AI Call Analysis System
+# ScriptSense AI
 
 Enterprise-level call center quality analysis system using Whisper transcription and dual-database architecture (PostgreSQL + MongoDB) for comprehensive agent performance evaluation.
 
